@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122632-E218-hardin-a229536-one-defect-strip-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, consider a $3\\times n$ array with entries in $\\{0,1,2\\}$. Two cells are connected when their column indices differ by one and their row indices differ by at most one. These are the horizontal and both diagonal connections between adjacent columns.\n\nScan each row from left to right, taking the rows from top to bottom. Require that the colors used in the array first occur in the order $0,1,2$, stopping after the last color used. Let $a_n$ count the arrays satisfying this rule for which exactly one connected pair has equal entries.\n\nIs the following recurrence valid for every integer $n\\ge 9$?\n$$\na_n=6a_{n-1}-a_{n-2}-28a_{n-3}-4a_{n-4}+16a_{n-5}-4a_{n-6}.\n$$",
+          "title": "Hardin’s recurrence for one-defect three-colorings of a 3 × n strip (OEIS A229536)",
+          "value": "The recurrence determines the whole strip-count sequence from its first eight terms and gives an exact rule for every subsequent width."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，考虑元素取自 $\\{0,1,2\\}$ 的 $3\\times n$ 数组。若两个格子的列号相差 $1$，行号相差至多 $1$，则把这两个格子连起来。这些连边是相邻两列之间的水平连边和两个方向的斜连边。\n\n从上到下逐行扫描，每行从左到右。要求用到的颜色按 $0,1,2$ 的顺序首次出现，用到几种就取这个顺序的前几种。令 $a_n$ 为满足此规则且恰有一对相连格子同色的数组个数。\n\n下列递推式是否对每个整数 $n\\ge 9$ 成立？\n$$\na_n=6a_{n-1}-a_{n-2}-28a_{n-3}-4a_{n-4}+16a_{n-5}-4a_{n-6}.\n$$",
+          "title": "Hardin 的 3 × n 条带单缺陷三着色计数递推（OEIS A229536）",
+          "value": "递推式从前八项确定整条计数数列，给出列数继续增大时的精确计算规则。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229536, FORMULA, first line beginning “Empirical: a(n) = 6*a(n-1)” and ending “for n>8.” The NAME field defines the count and its row-major normalization.",
+        "path": "README.md",
+        "prior_credit": "A229536 credits R. H. Hardin for the sequence and labels the recurrence empirical. TrureTuring issue #31121 registers that recurrence, and the TrureTuring team proves it for the literal count in D5.S3.StatisticalMechanics.Potts.CrossedStripDefects.HardinA229536Strip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "e6bb9a7b8308f03c235aaad236a10162f507a627",
+        "sha256": "7d4d661d4287b104b5c3d0872a53470450974b9c7129b5d62cb9cca58b2df6f8"
+      },
+      "state": "preparing",
+      "target_digest": "95a255cdb2714d9e287b35227bf2c62c3e763242216f25bc4c645b63a6f137a3"
+    }
+  }
 }
