@@ -24,6 +24,30 @@
           "value": "递推式从前八项确定整条计数数列，给出列数继续增大时的精确计算规则。"
         }
       },
+      "review": {
+        "boundary_cases": "Adjacent-column scanning stops at the last column, and rows have no wraparound. Width nine is included and its smallest lag is width three.",
+        "correspondence": {
+          "conclusion": "The integer a(n) equals 6a(n−1) − a(n−2) − 28a(n−3) − 4a(n−4) + 16a(n−5) − 4a(n−6).",
+          "correspondence": "The finite filter computes the defined count, k+9 covers the stated range exactly, and the six predecessor indices and signed coefficients agree term by term.",
+          "definitions": "Use literal arrays over Fin 3, seven admissible row pairs for adjacent columns, and the lifted row-major order for first appearances.",
+          "hypotheses": "The three-row strip has open boundaries and exactly one monochromatic bond. The recurrence ranges over every integer width at least nine.",
+          "reviewer": "site-review-l1xyNt4myz3IHDLUm6io1PQxsKsMYVc0bUnGp9RUuQs",
+          "scope": "This review covers Hardin’s first FORMULA line. The separately credited Barker series identity, recurrence minimality and other widths or defect budgets are outside this target.",
+          "source_statement": "Use the NAME and the first FORMULA line of OEIS A229536, at source.html lines 131 and 232, with positive indexing from OFFSET at lines 181–184."
+        },
+        "dependencies": "The frozen proposition uses Mathlib and its own definitions. The independent proof candidate cites the pinned TrureTuring theorem through equality of the two literal counts.",
+        "domains": "The array type is Fin 3 × Fin n → Fin 3. Counts are cardinalities in the naturals and the recurrence equality is evaluated in the integers.",
+        "evidence": {
+          "audit_sha256": "1ee2ffd34c87dc58ba2deb4e3de319c15a2b8b09f0b8340f51dc620b2aa3f8cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "402c356c7fb38b9b9a1ea311945965eefe6e5ea88de6c5fb7c6486a7865f74d0"
+        },
+        "nonvacuity": "At every width at least nine the array starting with columns (0,1,1), (0,2,2) and then alternating constant columns 1,0 satisfies both filters.",
+        "preparer": "site-publication-e6bb9a7b8308f03c235aaad236a10162f507a627",
+        "reviewer": "site-review-l1xyNt4myz3IHDLUm6io1PQxsKsMYVc0bUnGp9RUuQs",
+        "source_sha256": "7d4d661d4287b104b5c3d0872a53470450974b9c7129b5d62cb9cca58b2df6f8",
+        "target_digest": "95a255cdb2714d9e287b35227bf2c62c3e763242216f25bc4c645b63a6f137a3"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "e6bb9a7b8308f03c235aaad236a10162f507a627",
         "sha256": "7d4d661d4287b104b5c3d0872a53470450974b9c7129b5d62cb9cca58b2df6f8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "95a255cdb2714d9e287b35227bf2c62c3e763242216f25bc4c645b63a6f137a3"
     }
   }
