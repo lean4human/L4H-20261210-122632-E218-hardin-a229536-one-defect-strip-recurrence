@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, consider a $3\\times n$ array with entries in $\\{0,1,2\\}$.",
+      "id": "array-and-palette",
+      "lean_fragment": "Finset.univ.filter fun A : Fin 3 × Fin n → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two cells are connected when their column indices differ by one and their row indices differ by at most one. These are the horizontal and both diagonal connections between adjacent columns.",
+      "id": "open-connected-pairs",
+      "lean_fragment": "def hardinA229536Between : Finset (Fin 3 × Fin 3) :=\n  {(0, 0), (0, 1), (1, 0), (1, 1), (1, 2), (2, 1), (2, 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Scan each row from left to right, taking the rows from top to bottom. Require that the colors used in the array first occur in the order $0,1,2$, stopping after the last color used.",
+      "id": "row-major-introduction",
+      "lean_fragment": "  let rowMajor : LinearOrder (Fin 3 × Fin n) :=\n    LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective\n  ∀ i b, b < A i → ∃ j, @LT.lt (Fin 3 × Fin n) rowMajor.toLT j i ∧ A j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_n$ count the arrays satisfying this rule for which exactly one connected pair has equal entries.",
+      "id": "exact-one-defect",
+      "lean_fragment": "    hardinA229536Defects (List.ofFn fun j i => A (i, j)) = 1 ∧\n      hardinA229536Canonical A).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following recurrence valid for every integer $n\\ge 9$?",
+      "id": "starting-width",
+      "lean_fragment": "  ∀ k : ℕ,\n    (hardinA229536Count (k + 9) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na_n=6a_{n-1}-a_{n-2}-28a_{n-3}-4a_{n-4}+16a_{n-5}-4a_{n-6}.\n$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "    (hardinA229536Count (k + 9) : ℤ) =\n      6 * hardinA229536Count (k + 8) - 1 * hardinA229536Count (k + 7) -\n        28 * hardinA229536Count (k + 6) - 4 * hardinA229536Count (k + 5) +\n        16 * hardinA229536Count (k + 4) - 4 * hardinA229536Count (k + 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e6bb9a7b8308f03c235aaad236a10162f507a627",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the one-defect count from finite array maps, then states the exact integer recurrence over every width in the source range.",
+      "credit": "The OEIS entry is credited to R. H. Hardin and labels the recurrence empirical. TrureTuring issue #31121 registers it and the pinned HardinA229536Strip.result proves it.",
+      "motivation": "A strip of fixed height gives a finite coloring count at every width. Hardin’s empirical formula asks whether six preceding counts govern all widths starting at nine.",
+      "statement": "For each positive integer $n$, consider a $3\\times n$ array with entries in $\\{0,1,2\\}$. Two cells are connected when their column indices differ by one and their row indices differ by at most one. These are the horizontal and both diagonal connections between adjacent columns.\n\nScan each row from left to right, taking the rows from top to bottom. Require that the colors used in the array first occur in the order $0,1,2$, stopping after the last color used. Let $a_n$ count the arrays satisfying this rule for which exactly one connected pair has equal entries.\n\nIs the following recurrence valid for every integer $n\\ge 9$?\n$$\na_n=6a_{n-1}-a_{n-2}-28a_{n-3}-4a_{n-4}+16a_{n-5}-4a_{n-6}.\n$$",
+      "title": "Hardin’s recurrence for one-defect three-colorings of a 3 × n strip (OEIS A229536)"
+    },
+    "zh": {
+      "contribution": "目标直接在有限数组上定义单缺陷计数，并在原文要求的全部列数上陈述同一整数递推式。",
+      "credit": "A229536 条目署名 R. H. Hardin，并将递推标为经验公式。TrureTuring 在 issue #31121 登记该式，其固定声明 HardinA229536Strip.result 给出证明。",
+      "motivation": "固定三行后，每个列数都对应一个有限的着色计数。Hardin 的经验公式询问从宽度九起，是否都可以由此前六个计数递推。",
+      "statement": "对每个正整数 $n$，考虑元素取自 $\\{0,1,2\\}$ 的 $3\\times n$ 数组。若两个格子的列号相差 $1$，行号相差至多 $1$，则把这两个格子连起来。这些连边是相邻两列之间的水平连边和两个方向的斜连边。\n\n从上到下逐行扫描，每行从左到右。要求用到的颜色按 $0,1,2$ 的顺序首次出现，用到几种就取这个顺序的前几种。令 $a_n$ 为满足此规则且恰有一对相连格子同色的数组个数。\n\n下列递推式是否对每个整数 $n\\ge 9$ 成立？\n$$\na_n=6a_{n-1}-a_{n-2}-28a_{n-3}-4a_{n-4}+16a_{n-5}-4a_{n-6}.\n$$",
+      "title": "Hardin 的 3 × n 条带单缺陷三着色计数递推（OEIS A229536）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122632-E218-hardin-a229536-one-defect-strip-recurrence",
+  "review_scope": {
+    "boundary_cases": "Adjacent-column scanning stops at the last column, and rows have no wraparound. Width nine is included and its smallest lag is width three.",
+    "correspondence": {
+      "conclusion": "The integer a(n) equals 6a(n−1) − a(n−2) − 28a(n−3) − 4a(n−4) + 16a(n−5) − 4a(n−6).",
+      "correspondence": "The finite filter computes the defined count, k+9 covers the stated range exactly, and the six predecessor indices and signed coefficients agree term by term.",
+      "definitions": "Use literal arrays over Fin 3, seven admissible row pairs for adjacent columns, and the lifted row-major order for first appearances.",
+      "hypotheses": "The three-row strip has open boundaries and exactly one monochromatic bond. The recurrence ranges over every integer width at least nine.",
+      "reviewer": "site-review-l1xyNt4myz3IHDLUm6io1PQxsKsMYVc0bUnGp9RUuQs",
+      "scope": "This review covers Hardin’s first FORMULA line. The separately credited Barker series identity, recurrence minimality and other widths or defect budgets are outside this target.",
+      "source_statement": "Use the NAME and the first FORMULA line of OEIS A229536, at source.html lines 131 and 232, with positive indexing from OFFSET at lines 181–184."
+    },
+    "dependencies": "The frozen proposition uses Mathlib and its own definitions. The independent proof candidate cites the pinned TrureTuring theorem through equality of the two literal counts.",
+    "domains": "The array type is Fin 3 × Fin n → Fin 3. Counts are cardinalities in the naturals and the recurrence equality is evaluated in the integers.",
+    "nonvacuity": "At every width at least nine the array starting with columns (0,1,1), (0,2,2) and then alternating constant columns 1,0 satisfies both filters.",
+    "preparer": "site-publication-e6bb9a7b8308f03c235aaad236a10162f507a627",
+    "reviewer": "site-review-l1xyNt4myz3IHDLUm6io1PQxsKsMYVc0bUnGp9RUuQs",
+    "source_sha256": "7d4d661d4287b104b5c3d0872a53470450974b9c7129b5d62cb9cca58b2df6f8",
+    "target_digest": "95a255cdb2714d9e287b35227bf2c62c3e763242216f25bc4c645b63a6f137a3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229536, FORMULA, first line beginning “Empirical: a(n) = 6*a(n-1)” and ending “for n>8.” The NAME field defines the count and its row-major normalization.",
+    "path": "README.md",
+    "prior_credit": "A229536 credits R. H. Hardin for the sequence and labels the recurrence empirical. TrureTuring issue #31121 registers that recurrence, and the TrureTuring team proves it for the literal count in D5.S3.StatisticalMechanics.Potts.CrossedStripDefects.HardinA229536Strip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "e6bb9a7b8308f03c235aaad236a10162f507a627",
+    "sha256": "7d4d661d4287b104b5c3d0872a53470450974b9c7129b5d62cb9cca58b2df6f8"
+  },
+  "source_digest": "7d4d661d4287b104b5c3d0872a53470450974b9c7129b5d62cb9cca58b2df6f8",
+  "sources": {
+    "README.md": {
+      "sha256": "7d4d661d4287b104b5c3d0872a53470450974b9c7129b5d62cb9cca58b2df6f8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Row pairs linked across two consecutive columns, oriented left to right. -/\ndef hardinA229536Between : Finset (Fin 3 × Fin 3) :=\n  {(0, 0), (0, 1), (1, 0), (1, 1), (1, 2), (2, 1), (2, 2)}\n\n/-- Count the monochromatic links between two adjacent columns. -/\ndef hardinA229536ColumnDefects (left right : Fin 3 → Fin 3) : ℕ :=\n  (hardinA229536Between.filter fun e => left e.1 = right e.2).card\n\ndef hardinA229536TailDefects : (Fin 3 → Fin 3) → List (Fin 3 → Fin 3) → ℕ\n  | _, [] => 0\n  | left, right :: rest =>\n      hardinA229536ColumnDefects left right + hardinA229536TailDefects right rest\n\ndef hardinA229536Defects : List (Fin 3 → Fin 3) → ℕ\n  | [] => 0\n  | first :: rest => hardinA229536TailDefects first rest\n\n/-- Every smaller color has already occurred at a cell earlier in row-major order. -/\ndef hardinA229536Canonical {n : ℕ} (A : Fin 3 × Fin n → Fin 3) : Prop :=\n  let rowMajor : LinearOrder (Fin 3 × Fin n) :=\n    LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective\n  ∀ i b, b < A i → ∃ j, @LT.lt (Fin 3 × Fin n) rowMajor.toLT j i ∧ A j = b\n\nnoncomputable def hardinA229536Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun A : Fin 3 × Fin n → Fin 3 =>\n    hardinA229536Defects (List.ofFn fun j i => A (i, j)) = 1 ∧\n      hardinA229536Canonical A).card\n\n/-- A229536, first FORMULA line. The leading index k + 9 ranges over all widths at least nine. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    (hardinA229536Count (k + 9) : ℤ) =\n      6 * hardinA229536Count (k + 8) - 1 * hardinA229536Count (k + 7) -\n        28 * hardinA229536Count (k + 6) - 4 * hardinA229536Count (k + 5) +\n        16 * hardinA229536Count (k + 4) - 4 * hardinA229536Count (k + 3)\n",
+    "state": "preparing",
+    "target_digest": "95a255cdb2714d9e287b35227bf2c62c3e763242216f25bc4c645b63a6f137a3"
+  },
+  "target_id": "proposition"
+}
