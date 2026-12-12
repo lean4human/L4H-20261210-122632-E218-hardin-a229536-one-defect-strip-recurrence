@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The helper is defined even at width zero, which never occurs in the target. Widths one and two also lie below every index of the recurrence.",
+      "clause": "array-and-palette",
+      "conclusion": "The three-by-n array space is finite and the Lean filter counts arrays on this entire domain subject to the two displayed predicates.",
+      "definitions": "The first factor Fin 3 indexes the rows, Fin n indexes the columns and the codomain Fin 3 provides exactly the three allowed values.",
+      "dependencies": "The ambient space uses finite function enumeration in Mathlib. No supplied initial sequence values are inputs to this enumeration.",
+      "hypotheses": "The recurrence uses only positive widths, since its smallest referenced width is k+3. Colors are allowed to form a prefix of the palette.",
+      "nonvacuity": "Constant maps already inhabit the finite array space. The column pattern described in the defect audit also gives a counted array at every targeted width.",
+      "quantifiers": "The target is quantified over widths via the natural parameter k, with actual width k+9. The counting definition ranges over all finite array maps at each width.",
+      "scope_and_credit": "This is the fixed three-row, three-color array family in the NAME field of the OEIS entry credited to R. H. Hardin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The list recursion ends at the last column. It excludes the wraparound pair and within-column edges, and the row-pair list excludes (0,2) and (2,0).",
+      "clause": "open-connected-pairs",
+      "conclusion": "The bond list gives exactly the edges eligible to contribute to the defect count at each successive column pair.",
+      "definitions": "The three equal-row pairs give horizontal bonds and the four pairs with row distance one give both diagonal orientations.",
+      "dependencies": "Target.lean uses the concrete finset and its column-list recursion. The archive lines 30–35 give the same open-bond interpretation.",
+      "hypotheses": "The source geometry has open boundaries. Enumeration of successive list entries and finite row indices enforces them.",
+      "nonvacuity": "The seven pairs are distinct. Each width n at least two has n−1 column gaps, so the eligible edge set has 7(n−1) members.",
+      "quantifiers": "At every pair of successive columns, the row-pair set applies to each valid left and right row index, with one orientation per bond.",
+      "scope_and_credit": "The NAME field calls these horizontal, diagonal and antidiagonal connections, confined here to the specified three-row geometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-color array can satisfy normalization if its color is zero. A two-color array can satisfy normalization with colors zero and one introduced in that order.",
+      "clause": "row-major-introduction",
+      "conclusion": "At the first occurrence of a color, all smaller colors must occur earlier. Conversely the ordered first appearances supply those witnesses at every later occurrence.",
+      "definitions": "The Fin product equivalence orders cells by the row index times n plus the column index. The lifted order is the stated row-major scan.",
+      "dependencies": "The target expresses the first-appearance condition directly on the Mathlib finite product order without importing any counting or transfer theorem.",
+      "hypotheses": "The only normalization requirement is that each smaller color has already appeared. There is no separate condition that all three occur.",
+      "nonvacuity": "The constant-zero array meets normalization on its own. The defect audit gives a witness satisfying both filters at each target width.",
+      "quantifiers": "For every cell i and every smaller color b, there must be an earlier cell j with color b. This tests all first appearances.",
+      "scope_and_credit": "The row-major 0..2 order is in the OEIS NAME field. It fixes the labels on representatives and does not identify geometrically reflected arrays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Widths zero and one have no adjacent columns and hence cannot supply one defect. They are outside the recurrence inputs.",
+      "clause": "exact-one-defect",
+      "conclusion": "The cardinality of the filtered array set is the literal natural number a_n. Each array contributes once and each equal-endpoint bond is counted once.",
+      "definitions": "The column defect count filters the seven admissible pairs by equality of the two endpoint colors. The tail recursion adds these counts.",
+      "dependencies": "The filter depends on endpoint equality, the finite row-pair and list computations and the row-major predicate. It does not take OEIS term data as assumptions.",
+      "hypotheses": "An array passes precisely when the total is one and the first-occurrence predicate holds. A proper coloring with zero defects is excluded.",
+      "nonvacuity": "For n≥3 use columns (0,1,1), (0,2,2), then constant columns alternating 1,0. Only the first top-row bond is monochromatic, and the first row introduces 0 then 1 before 2 occurs in the second row.",
+      "quantifiers": "For each array at the given width, the list supplies every column and the defect computation tests all adjacent column pairs.",
+      "scope_and_credit": "The source describes exactly one mistake. The target fixes a single defect budget, so it does not assert a formula for other budgets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the width is 9 and the six earlier widths are 8, 7, 6, 5, 4 and 3. There is no assertion at width 8.",
+      "clause": "starting-width",
+      "conclusion": "This is a pointwise equality on the entire stated range, not a fit to the source table or a claim only after some unspecified width.",
+      "definitions": "The offset parameter is a natural number. It parametrizes the source width and is distinct from the sequence index n in the displayed formula.",
+      "dependencies": "The index shift uses natural arithmetic and the stated lower bound. No upper bound or certified table look-up enters the proposition.",
+      "hypotheses": "The source uses n>8 and has positive integer indices. The target expresses precisely this condition through the shift without a further premise.",
+      "nonvacuity": "The width parameter has no side condition and k=0 gives a concrete included instance. The counting space itself is defined for every required index.",
+      "quantifiers": "For every k in the natural numbers the equality is asserted at the actual width n=k+9. Each integer n>8 determines a unique such k.",
+      "scope_and_credit": "The bound in the first OEIS FORMULA line is the one registered in TrureTuring issue #31121. Barker’s separately signed formula is a different assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The width-nine equation is included and its smallest lag uses width three. The coercion to integers prevents any truncation in subtraction.",
+      "clause": "integer-recurrence",
+      "conclusion": "The lags n−1 through n−6 are k+8 through k+3, with signed coefficients 6, −1, −28, −4, 16 and −4 in that exact order.",
+      "definitions": "The natural cardinalities are read as integers in the equality. The displayed additive and subtractive terms therefore have signed arithmetic.",
+      "dependencies": "The target uses only Mathlib and the frozen count. The separately cited result at upstream lines 168–170 settles the same equality once the counts are matched.",
+      "hypotheses": "The only setup is the literal count specified by the domain, adjacency, normalization and one-defect clauses. No initial values are assumed.",
+      "nonvacuity": "This equality is a concrete assertion about independently defined counts. The universally quantified domain contains k=0 and is unbounded.",
+      "quantifiers": "The same six-lag recurrence applies at each actual width n=k+9. The lag positions depend only on that width.",
+      "scope_and_credit": "The OEIS entry credited to Hardin labels the first formula empirical. The positive resolution is credited to the pinned TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "402c356c7fb38b9b9a1ea311945965eefe6e5ea88de6c5fb7c6486a7865f74d0",
+  "repository": "lean4human/L4H-20261210-122632-E218-hardin-a229536-one-defect-strip-recurrence",
+  "reviewer_operation": "site-review-l1xyNt4myz3IHDLUm6io1PQxsKsMYVc0bUnGp9RUuQs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME field and OFFSET fix the array size, palette, first-appearance order, bond geometry, exact-one defect and positive indexing. The first FORMULA line supplies the inclusive width-nine start and all six signed terms. The frozen README spells out open boundaries and integer arithmetic, and its exact substrings are paired with the matching frozen Lean definitions and equation. The separately signed empirical generating function on FORMULA line two fixes additional initial coefficients and is accounted for as a distinct assertion. The upstream theorem proves the registered first-line recurrence without any table data as input to its statement.",
+  "source_digest": "7d4d661d4287b104b5c3d0872a53470450974b9c7129b5d62cb9cca58b2df6f8",
+  "target_id": "proposition"
+}
